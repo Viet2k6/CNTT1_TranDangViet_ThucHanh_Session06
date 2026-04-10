@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Danh sách sách</title>
+</head>
+<body>
+<h1 th:text="${pageTitle}">Danh sách sách</h1>
+<table border="1">
+  <tr>
+    <th>Mã</th><th>Tên sách</th><th>Tác giả</th><th>Giá</th>
+  </tr>
+  <tr th:each="book : ${books}"
+      th:classappend="${book.price >= 300000} ? 'highlight'">
+    <td th:text="${book.id}"></td>
+    <td>
+      <a th:href="@{/books/{id}(id=${book.id})}"
+         th:text="${book.name}"></a>
+    </td>
+    <td th:text="${book.author}"></td>
+    <td th:text="${book.price}"></td>
+  </tr>
+</table>
+</body>
+</html>>

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Chi tiết sách</title>
+</head>
+<body>
+<h1 th:text="${book.name}"></h1>
+<p><b>Tác giả:</b> <span th:text="${book.author}"></span></p>
+<p><b>Giá:</b> <span th:text="${book.price}"></span></p>
+<a th:href="@{/books}">Quay lại danh sách</a>
+</body>
+</html>
